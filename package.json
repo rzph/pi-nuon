@@ -1,0 +1,20 @@
+{
+	"name": "pi-nuon",
+	"version": "0.1.0",
+	"description": "Pi coding agent extension — replaces the built-in bash tool with Nushell, optimized for LLM tokens (nuon output, lean prompt)",
+	"type": "module",
+	"keywords": ["pi-package", "pi-extension", "nushell", "nuon", "llm"],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rzph/pi-nuon.git"
+	},
+	"files": ["index.ts", "pi.nu", "README.md", "LICENSE"],
+	"pi": {
+		"extensions": ["./index.ts"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*",
+		"typebox": "*"
+	}
+}
