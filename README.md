@@ -48,6 +48,10 @@ http get https://api.github.com/repos/nushell/nushell | select stargazers_count
 ]
 ```
 
+The bundled config also formats records, lists, and tables passed to `print` as
+NUON, including inside scripts run with `source`. Ordinary text is unchanged;
+use `print --raw` to bypass this formatting.
+
 ## Custom nu config
 
 Point `PI_NU_CONFIG` at your own config to add aliases, modules, or a different
