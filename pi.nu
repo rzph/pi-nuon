@@ -36,3 +36,26 @@ $env.config = {
 		env_change: {}
 	}
 }
+
+# Explicit print (including in sourced scripts) bypasses display_output.
+# Convert only structured values; delegate formatting flags and raw output.
+alias pi-nuon-native-print = print
+def pi-nuon-print-value [value: any] {
+	if ($value | describe) =~ "^(table|list|record)(<|$)" {
+		$value | to nuon --indent 2 --serialize
+	} else {
+		$value
+	}
+}
+
+def print [--no-newline(-n), --stderr(-e), --raw(-r), ...rest: any] {
+	let input = $in
+	if $raw {
+		$input | pi-nuon-native-print --raw --no-newline=$no_newline --stderr=$stderr ...$rest
+	} else if ($rest | is-empty) {
+		pi-nuon-print-value $input | pi-nuon-native-print --no-newline=$no_newline --stderr=$stderr
+	} else {
+		let values = ($rest | each --keep-empty {|value| pi-nuon-print-value $value })
+		pi-nuon-native-print --no-newline=$no_newline --stderr=$stderr ...$values
+	}
+}
